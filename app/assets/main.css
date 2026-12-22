@@ -14,7 +14,7 @@ html,
 body,
 #__nuxt {
   width: 100%;
-  min-width: 320px;
+
   min-height: 100%;
   margin: 0;
 }
@@ -35,7 +35,7 @@ a {
 .cmr-menu {
   width: 100%;
   height: 100dvh;
-  min-height: 560px;
+
   position: relative;
   overflow: hidden;
   background: var(--menu-bg);
@@ -131,59 +131,44 @@ a {
   z-index: 30;
 }
 
+
 .ticker {
   height: 94px;
-  width: 100%;
-  border-top: 1px solid transparent;
-  background: rgba(158, 170, 168, 0.7);
-  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
 }
 
 .ticker-track {
-  height: 94px;
-  width: max-content;
   display: flex;
-  align-items: center;
+  height: 100%;
   will-change: transform;
 }
 
-.ticker button {
-  height: 94px;
-  flex: 0 0 20vw;
-  min-width: 20vw;
-  padding: 0 28px;
+.ticker :is(button, span) {
+  flex: none;
+  display: grid;
+  align-items: center;
+  width: 20%;
+  height: 100%;
+  padding: 0 2vw;
   border: 0;
-  border-right: 1px solid var(--menu-line);
+  box-shadow: inset -1px 0 var(--menu-line);
   background: transparent;
-  font-size: clamp(26px, 2.5vw, 38px);
-  line-height: 1;
+  white-space: nowrap;
+  font-size: clamp(20px, 2.5vw, 38px);
   letter-spacing: -0.055em;
   text-align: left;
   cursor: pointer;
-  opacity: 0.82;
-  transition: opacity 120ms linear;
+  opacity: .82;
 }
 
-.ticker button:last-child {
-  border-right: 0;
-}
-
-.ticker button:hover,
-.ticker button:focus-visible,
-.ticker button.active {
+.ticker button:hover { opacity: 1; }
+.ticker .selected {
+  background: rgba(242, 245, 243, .17);
   opacity: 1;
-  outline: none;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.18);
+  font-weight: 700;
 }
-
-.ticker button.active {
-}
-
-.ticker button.selected {
-  background: rgba(242, 245, 243, 0.13);
-  opacity: 1;
-}
-
 .cmr-footer p {
   height: 42px;
   margin: 0;
@@ -205,6 +190,8 @@ a {
 }
 
 .content-screen {
+  overflow: auto;
+  overflow-wrap: anywhere;
   padding: 9vh 8vw 2vh;
   animation: appear 180ms ease-out;
 }
@@ -234,7 +221,7 @@ a {
   border-top: 1px solid var(--menu-line);
 }
 
-.simple-projects button {
+.simple-projects > div {
   width: 100%;
   height: 58px;
   display: grid;
@@ -244,25 +231,18 @@ a {
   border-bottom: 1px solid var(--menu-line);
   background: transparent;
   text-align: left;
-  cursor: pointer;
 }
 
-.simple-projects button span,
-.simple-projects button small {
+.simple-projects > div span,
+.simple-projects > div small {
   font-family: var(--font-mono);
   font-size: 11px;
 }
 
-.simple-projects button strong {
+.simple-projects > div strong {
   font-size: clamp(22px, 3vw, 36px);
   letter-spacing: -0.04em;
   text-transform: uppercase;
-}
-
-.simple-projects button:hover,
-.simple-projects button:focus-visible {
-  background: rgba(242, 245, 243, 0.12);
-  outline: none;
 }
 
 .simple-copy,
@@ -301,7 +281,7 @@ a {
   }
 
   .cmr-menu {
-    min-height: 520px;
+    min-height: 0;
   }
 
   .cmr-header {
@@ -332,21 +312,11 @@ a {
     height: 112px;
   }
 
-  .ticker {
-    height: 76px;
-    overflow: hidden;
-  }
-
-  .ticker-track {
-    height: 76px;
-  }
-
-  .ticker button {
-    height: 76px;
-    flex: 0 0 20vw;
-    min-width: 20vw;
-    padding: 0 8px;
-    font-size: 16px;
+  .ticker { height: 76px; }
+  .ticker :is(button, span) {
+    padding: 0 1vw;
+    font-size: min(3.75vw, 20px);
+    text-align: center;
   }
 
   .cmr-footer p {
@@ -370,15 +340,15 @@ a {
     width: 100%;
   }
 
-  .simple-projects button {
+  .simple-projects > div {
     grid-template-columns: 38px 1fr;
   }
 
-  .simple-projects button small {
+  .simple-projects > div small {
     display: none;
   }
 
-  .simple-projects button strong {
+  .simple-projects > div strong {
     font-size: 21px;
   }
 }
