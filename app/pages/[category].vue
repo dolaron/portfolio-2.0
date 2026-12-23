@@ -1,5 +1,6 @@
 <template>
-    <section class="content-screen" :key="activeSection" :aria-label="activeSectionLabel">
+    <WorkshopView v-if="activeSection === 'workshop'" />
+    <section v-else class="content-screen" :key="activeSection" :aria-label="activeSectionLabel">
       <p class="section-number">{{ sectionNumber }}</p>
       <h1>{{ activeSectionLabel }}</h1>
 
@@ -14,11 +15,6 @@
       <p v-else-if="activeSection === 'about'" class="simple-copy">
         Damian Jankowski<br />
         Developer, designer of dependable digital experiences.
-      </p>
-
-      <p v-else-if="activeSection === 'workshop'" class="simple-copy">
-        Warsztat twórcy<br />
-        Development, wideo i eksperymenty — wkrótce.
       </p>
 
       <p v-else-if="activeSection === 'archive'" class="simple-copy">Archiwum — wkrótce.</p>

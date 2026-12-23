@@ -65,7 +65,7 @@ function step(delta: number) {
 }
 
 function keydown(event: KeyboardEvent) {
-  if (event.altKey || event.ctrlKey || event.metaKey) return
+  if (route.path === '/warsztat' || event.altKey || event.ctrlKey || event.metaKey) return
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
     event.preventDefault()
     step(event.key === 'ArrowRight' ? 1 : -1)

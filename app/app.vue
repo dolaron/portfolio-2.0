@@ -1,13 +1,13 @@
 <template>
   <main class="cmr-menu">
-    <header class="cmr-header" aria-label="Portfolio status">
+    <header v-if="!workshop" class="cmr-header" aria-label="Portfolio status">
       <button type="button" @click="navigateTo('/')">Portfolio</button>
       <time>Czas {{ clock }}</time>
     </header>
 
     <NuxtPage />
 
-    <footer class="cmr-footer">
+    <footer v-show="!workshop" class="cmr-footer">
       <MenuStrip />
       <p>Wybierz strzałkami, zatwierdź Enterem.</p>
       <span class="copyright">DJ 2026</span>
@@ -16,6 +16,8 @@
 </template>
 
 <script setup lang="ts">
+const route = useRoute()
+const workshop = computed(() => route.path === '/warsztat')
 useState("selectedSection", () => sections[0])
 const clock = ref('00:00:00')
 let timer: ReturnType<typeof setInterval>
